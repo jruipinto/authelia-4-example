@@ -1,0 +1,13 @@
+auth.{$DOMAIN} {
+    tls internal
+    reverse_proxy authelia:9091
+}
+
+app.{$DOMAIN} {
+    tls internal
+    forward_auth authelia:9091 {
+        uri /api/authz/forward-auth #?authelia_url=https://auth.{$DOMAIN}
+        copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
+    }
+    reverse_proxy app:80
+}

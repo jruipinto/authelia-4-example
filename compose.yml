@@ -1,0 +1,29 @@
+services:
+  authelia:
+    image: authelia/authelia:4.39.17
+    volumes:
+      - ./settings:/config:Z
+    environment:
+      - DOMAIN
+      - AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET
+      - AUTHELIA_SESSION_SECRET
+      - AUTHELIA_STORAGE_ENCRYPTION_KEY
+      # - AUTHELIA_NOTIFIER_SMTP_ADDRESS
+      # - AUTHELIA_NOTIFIER_SMTP_SENDER
+      # - AUTHELIA_NOTIFIER_SMTP_USERNAME
+      # - AUTHELIA_NOTIFIER_SMTP_PASSWORD
+  caddy:
+    image: caddy:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:Z
+      - caddy_data:/data
+    environment:
+      - DOMAIN
+  app:
+    image: traefik/whoami
+
+volumes:
+  caddy_data:

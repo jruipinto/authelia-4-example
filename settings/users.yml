@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://www.authelia.com/schemas/v4.39/json-schema/user-database.json
+
+###############################################################
+#                         Users Database                      #
+###############################################################
+
+# This file can be used if you do not have an LDAP set up.
+
+# List of users
+users:
+  authelia:
+    disabled: false
+    displayname: 'Authelia User'
+    # To generate an Argon2 hash with the podman image interactively just run:
+    # podman run --rm -it authelia/authelia:latest authelia crypto hash generate argon2
+    # Then paste the hash here and don't forget to save the non-hashed password in bitwarden, otherwise you're screwed
+    password: '$argon2id$v=19$m=65536,t=3,p=4$HLq6dPnM8vwonfHhCYctGw$3sNqOW2d++RRJabzuupmZWdf/axsR9AIKcHRhHRCRHc' # yamllint disable-line rule:line-length
+    email: 'authelia@authelia.com'
+    groups:
+      - 'admins'
+      - 'dev'
